@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDA Security - Results</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: #f0f2f5; }
+        .header { background: #1a73e8; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .container { display: flex; }
+        .sidebar { width: 250px; background: #343a40; color: white; height: 100vh; padding: 20px 0; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 15px 30px; border-left: 4px solid transparent; }
+        .sidebar a:hover, .sidebar a.active { background: #495057; border-left: 4px solid #1a73e8; }
+        .main-content { flex: 1; padding: 30px; }
+        .results-table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; color: #5f6368; }
+        .btn-back { display: inline-block; margin-top: 20px; background: #5f6368; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>KDA Security System</h1>
+        <div><span>Welcome</span><a href="/logout" style="color: white; margin-left: 20px; text-decoration: none;">Logout</a></div>
+    </div>
+    <div class="container">
+        <div class="sidebar">
+            <a href="/">Dashboard</a>
+            <a href="/cameras">Cameras</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/search" class="active">Search</a>
+        </div>
+        <div class="main-content">
+            <h2>Search Results</h2>
+            {% if results %}
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>License Plate</th>
+                        <th>Image</th>
+                        <th>Time</th>
+                        <th>Camera ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results %}
+                    <tr>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }}</td>
+                        <td>{{ row[4] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No results found.</p>
+            {% endif %}
+            <a href="/search" class="btn-back">Go Back</a>
+        </div>
+    </div>
+</body>
+</html>

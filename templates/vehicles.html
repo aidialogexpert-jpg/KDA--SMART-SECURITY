@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDA Security - Vehicles</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: #f0f2f5; }
+        .header { background: #1a73e8; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .container { display: flex; }
+        .sidebar { width: 250px; background: #343a40; color: white; height: 100vh; padding: 20px 0; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 15px 30px; border-left: 4px solid transparent; }
+        .sidebar a:hover, .sidebar a.active { background: #495057; border-left: 4px solid #1a73e8; }
+        .main-content { flex: 1; padding: 30px; }
+        .form-card { background: white; border-radius: 8px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); max-width: 600px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #5f6368; font-weight: 500; }
+        input { width: 100%; padding: 10px; border: 1px solid #dadce0; border-radius: 6px; box-sizing: border-box; }
+        button { background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #1557b0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>KDA Security System</h1>
+        <div><span>Welcome</span><a href="/logout" style="color: white; margin-left: 20px; text-decoration: none;">Logout</a></div>
+    </div>
+    <div class="container">
+        <div class="sidebar">
+            <a href="/">Dashboard</a>
+            <a href="/cameras">Cameras</a>
+            <a href="/vehicles" class="active">Vehicles</a>
+            <a href="/search">Search</a>
+        </div>
+        <div class="main-content">
+            <h2>Add New Vehicle</h2>
+            <div class="form-card">
+                <form id="vehicleForm">
+                    <div class="form-group"><label>License Plate Number</label><input type="text" id="license_plate" required></div>
+                    <div class="form-group"><label>Owner Name</label><input type="text" id="owner_name" required></div>
+                    <div class="form-group"><label>Address</label><input type="text" id="address"></div>
+                    <div class="form-group"><label>Phone Number</label><input type="text" id="phone_number"></div>
+                    <div class="form-group"><label>Vehicle Type</label><input type="text" id="vehicle_type"></div>
+                    <button type="submit">Save Vehicle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('vehicleForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const data = {
+                license_plate: document.getElementById('license_plate').value,
+                owner_name: document.getElementById('owner_name').value,
+                address: document.getElementById('address').value,
+                phone_number: document.getElementById('phone_number').value,
+                vehicle_type: document.getElementById('vehicle_type').value
+            };
+            const res = await fetch('/vehicles', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
+            const result = await res.json();
+            if(result.success) { alert('Vehicle saved successfully!'); document.getElementById('vehicleForm').reset(); }
+            else { alert('Error: ' + result.error); }
+        };
+    </script>
+</body>
+</html>
