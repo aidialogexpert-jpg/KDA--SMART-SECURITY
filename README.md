@@ -7,7 +7,6 @@ A complete vehicle and security management system built with Python (Flask). It 
 - Manage Vehicles & Cameras
 - License Plate Recognition (OpenCV + Tesseract)
 - Search History (Date & Plate)
-- Bilingual Support (English & Urdu RTL)
 - Hardware Integration (NodeMCU for Gate Control)
 
 ## 🛠️ Tech Stack
@@ -16,12 +15,22 @@ A complete vehicle and security management system built with Python (Flask). It 
 - **AI/Computer Vision:** OpenCV, Tesseract OCR
 
 ## 📸 Screenshots
-*(یہاں اپنے اپلوڈ کیے ہوئے سکرین شاٹس لگائیں)*
-`![Login Page](login.png)`
-`![English Dashboard](dashboard.png)`
-`![Add Vehicle](vehicles.png)`
+
+### Login Page
+![Login](login.png)
+
+### Dashboard
+![Dashboard](dashboard.png)
+
+### Add Vehicle
+![Vehicles](vehicles.png)
+
+### Add Camera
+![Cameras](cameras.png)
+
+### Search
+![Search](search.png)
 
 ## 📞 Contact
 For custom modifications, hardware integration, or business inquiries, please contact me.
 - **Email:** your-email@example.com
-*(اپنا اصلی ای میل یا واٹس ایپ نمبر یہاں ڈال دیں)*
