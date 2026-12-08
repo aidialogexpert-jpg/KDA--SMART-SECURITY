@@ -33,4 +33,5 @@ A complete vehicle and security management system built with Python (Flask). It 
 
 ## 📞 Contact
 For custom modifications, hardware integration, or business inquiries, please contact me.
-- **Email:** your-email@example.com
+- **Email:** telelenker@gmail.com
+- **WhatsApp:** +92 315 2820296
